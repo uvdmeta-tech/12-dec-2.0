@@ -16,9 +16,29 @@ body{background:#10091e;color:#fff1fa;font-family:Poppins,sans-serif}
 .page.active{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;opacity:1}
 .page.active>*{flex-shrink:0}
 #p1,#p2{isolation:isolate;background:#10091e}
-#p1 .first-page-video,#p2 .second-page-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
-#p1:before,#p2:before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(16,7,29,.48),rgba(20,8,34,.66) 48%,rgba(13,6,24,.82));z-index:-1;pointer-events:none}
-#p1>*:not(.first-page-video),#p2>*:not(.second-page-video){position:relative;z-index:1}
+#p1 .first-page-video,#p2 .second-page-video{
+ position:fixed;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ z-index:0;
+ pointer-events:none;
+}
+
+#p1:before,#p2:before{
+ content:"";
+ position:fixed;
+ inset:0;
+ background:linear-gradient(180deg,rgba(16,7,29,.48),rgba(20,8,34,.66) 48%,rgba(13,6,24,.82));
+ z-index:1;
+ pointer-events:none;
+}
+
+#p1>*:not(.first-page-video),#p2>*:not(.second-page-video){
+ position:relative;
+ z-index:2;
+}
 h1{font-family:"Dancing Script",cursive;color:#f6c6e9;font-size:clamp(38px,9vw,60px);text-shadow:0 0 25px #d48bdb;margin:15px 0}
 h2{font-family:"Dancing Script",cursive;font-size:34px;color:var(--gold);margin:12px}
 p{line-height:1.9;font-size:15px;color:#f8eaf7}
